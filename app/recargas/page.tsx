@@ -221,7 +221,7 @@ export default function RecargasPage() {
           <div className="mt-7 grid gap-4 lg:grid-cols-3">
             {categories.map(({ title, description, brands, features, rate, kind }, index) => (
               <ScrollReveal key={title} delay={index * 0.08} yOffset={22} viewportAmount={0.25}>
-                <div className={`${catalogGlass} group flex h-full flex-col p-5 motion-safe:transition-shadow motion-safe:duration-200 hover:shadow-[0_16px_36px_-24px_#18346166] sm:p-6`}>
+                <div className={`${catalogGlass} recargas-catalog-card group flex h-full flex-col p-5 motion-safe:transition-shadow motion-safe:duration-200 hover:shadow-[0_16px_36px_-24px_#18346166] sm:p-6`}>
                   <div className="border-b border-blue-300/35 pb-4 text-[#0b1730] dark:border-sky-300/15 dark:text-white">
                     <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h3>
                     <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-medium text-[#244569] dark:text-blue-100">
