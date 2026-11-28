@@ -1,8 +1,9 @@
 "use client";
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowDown, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { useRef, type ReactNode } from "react";
+import { SectionTitleWords } from "@/components/section-title-words";
 
 /*
  * "Cómo trabajamos": light section with five steps. Each step shows a small
@@ -11,7 +12,7 @@ import { useRef, type ReactNode } from "react";
  */
 
 const card =
-  "rounded-xl bg-[#0b1120] p-3 shadow-[0_16px_32px_-20px_oklch(0.2_0.06_258/0.55)] ring-1 ring-black/5";
+  "glass-ink rounded-xl p-3";
 
 function ListenArtifact() {
   return (
@@ -138,7 +139,7 @@ export function ProcessSection() {
     <section
       id="proceso"
       aria-labelledby="process-title"
-      className="relative isolate scroll-mt-16 overflow-hidden bg-background px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+      className="relative isolate scroll-mt-16 overflow-hidden px-4 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-28"
     >
       <div
         aria-hidden="true"
@@ -146,7 +147,7 @@ export function ProcessSection() {
       />
 
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-3 lg:flex-row lg:gap-6 lg:items-end lg:justify-between">
           <div>
             <p className="inline-flex items-center gap-3 font-mono text-[13px] font-medium text-brand">
               <span aria-hidden="true" className="h-px w-8 bg-brand/60" />
@@ -154,20 +155,21 @@ export function ProcessSection() {
             </p>
             <h2
               id="process-title"
-              className="mt-5 max-w-[20ch] text-balance text-[clamp(2.2rem,4.6vw,3.75rem)] font-bold leading-[1.03] tracking-[-0.045em] text-foreground"
+              className="mt-3 max-w-[20ch] lg:mt-5 text-balance text-[clamp(2.2rem,4.6vw,3.75rem)] font-bold leading-[1.03] tracking-[-0.045em] text-foreground"
             >
-              Tú te enfocas en tu negocio.{" "}
-              <span className="bg-gradient-to-r from-[#0063FD] to-[#00B4FD] bg-clip-text pr-[0.06em] font-accent text-[1.06em] font-normal italic tracking-[-0.02em] text-transparent">
-                Nosotros, en que todo funcione.
-              </span>
+              <SectionTitleWords
+                text="Tú te enfocas en tu negocio."
+                accent="Nosotros, en que todo funcione."
+                accentClassName="font-accent text-[1.06em] font-normal italic tracking-[-0.02em]"
+              />
             </h2>
           </div>
-          <p className="max-w-sm text-pretty text-[15px] leading-7 text-muted-foreground">
+          <p className="max-w-sm text-pretty text-sm leading-6 text-muted-foreground lg:text-[15px] lg:leading-7">
             Un proceso claro, sin tecnicismos, en el que siempre sabes en qué paso vamos.
           </p>
         </div>
 
-        <ol ref={listRef} className="relative mt-14 grid gap-12 lg:mt-20 lg:grid-cols-5 lg:gap-6">
+        <ol ref={listRef} className="relative mt-7 grid gap-4 sm:gap-5 lg:mt-20 lg:grid-cols-5 lg:gap-6">
           {/* Connecting line: horizontal on desktop, vertical on mobile */}
           <div aria-hidden="true" className="absolute left-6 right-6 top-6 hidden h-px bg-border lg:block">
             <motion.div
@@ -177,7 +179,7 @@ export function ProcessSection() {
               transition={{ duration: reducedMotion ? 0 : LINE_SECONDS, ease: easeOut }}
             />
           </div>
-          <div aria-hidden="true" className="absolute bottom-6 left-6 top-6 w-px bg-border lg:hidden">
+          <div aria-hidden="true" className="absolute bottom-6 left-[1.125rem] top-4 w-px bg-border lg:hidden">
             <motion.div
               className="h-full origin-top bg-gradient-to-b from-[#0063FD] to-[#00C6FD]"
               initial={reducedMotion ? false : { scaleY: 0 }}
@@ -190,9 +192,9 @@ export function ProcessSection() {
             const number = String(index + 1).padStart(2, "0");
             const delay = stepDelay(index);
             return (
-              <li key={title} className="relative flex gap-5 lg:block">
+              <li key={title} className="relative flex gap-3 lg:block">
                 {/* Marker: big serif number that lights up when the line reaches it */}
-                <span className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full bg-[#0b1120] font-accent text-xl italic text-white/35 shadow-[0_10px_24px_-14px_oklch(0.2_0.06_258/0.7)]">
+                <span className="relative z-10 flex size-9 shrink-0 lg:size-12 items-center justify-center rounded-full bg-[#0b1120] font-accent text-xl italic text-white/35 shadow-[0_10px_24px_-14px_oklch(0.2_0.06_258/0.7)]">
                   {number}
                   <motion.span
                     aria-hidden="true"
@@ -211,13 +213,13 @@ export function ProcessSection() {
                   animate={shown ? { opacity: 1, y: 0 } : undefined}
                   transition={{ duration: reducedMotion ? 0 : 0.5, delay: delay + 0.05, ease: easeOut }}
                 >
-                  <div aria-hidden="true" className="lg:mt-7">
+                  <div aria-hidden="true" className="hidden lg:mt-7 lg:block">
                     {artifact}
                   </div>
-                  <h3 className="mt-5 text-lg font-bold tracking-[-0.025em] text-foreground">{title}</h3>
-                  <p className="mt-2 text-[15px] leading-6 text-muted-foreground">{description}</p>
+                  <h3 className="text-base font-bold lg:mt-5 lg:text-lg tracking-[-0.025em] text-foreground">{title}</h3>
+                  <p className="mt-0.5 text-sm leading-5 text-muted-foreground lg:mt-2 lg:text-[15px] lg:leading-6">{description}</p>
                   {promise && (
-                    <p className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-emerald-600/20 bg-emerald-50 px-2.5 py-1.5 font-mono text-[11.5px] font-medium text-emerald-700">
+                    <p className="mt-2 inline-flex lg:mt-4 items-center gap-1.5 rounded-md border border-emerald-600/20 bg-emerald-50 px-2.5 py-1.5 font-mono text-[11.5px] font-medium text-emerald-700">
                       <Check aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={3} />
                       {promise}
                     </p>
@@ -227,21 +229,6 @@ export function ProcessSection() {
             );
           })}
         </ol>
-
-        {/* Bridge into the products section */}
-        <div className="mt-16 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between lg:mt-20">
-          <p className="max-w-xl text-pretty text-[15px] leading-6 text-muted-foreground">
-            Además de crear a la medida,{" "}
-            <span className="font-semibold text-foreground">tenemos productos propios listos para usar.</span>
-          </p>
-          <a
-            href="#productos"
-            className="group inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            Conoce nuestros productos
-            <ArrowDown aria-hidden="true" className="size-4 transition-transform group-hover:translate-y-0.5" />
-          </a>
-        </div>
       </div>
     </section>
   );

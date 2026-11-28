@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <SiteNavbar />
-      <main aria-label="Inicio">
+      <main aria-label="Inicio" className="home-canvas">
         <Hero />
         <ServicesSection />
         <StackSection />

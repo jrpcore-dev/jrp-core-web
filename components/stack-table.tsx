@@ -2,7 +2,9 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { serviceStacks, technologies, type TechName } from "@/components/tech-stack";
+import { HeroPixelField } from "@/components/hero-pixel-field";
+import { SectionTitleWords } from "@/components/section-title-words";
+import { serviceStacks, technologies, technologyTileSurface, type TechName } from "@/components/tech-stack";
 
 /*
  * Compact "tabla periódica" band: the stack as small 3D periodic-table tiles
@@ -44,9 +46,18 @@ const ROTATE_MS = 3000;
 const easeOut = [0.22, 1, 0.36, 1] as const;
 const onDark = (color: string) => (color === "#0f172a" ? "#ffffff" : color);
 
+const hoverLogoTone: Partial<Record<TechName, string>> = {
+  typescript: "text-[#164e9a] dark:text-[#b7dbff]",
+  postgresql: "text-[#204e73] dark:text-[#c4e3ff]",
+  mysql: "text-[#205478] dark:text-[#c8e8ff]",
+  sqlite: "text-[#075693] dark:text-[#ace1ff]",
+  python: "text-[#1d5789] dark:text-[#c2e2ff]",
+};
+
+
 /* Slab thickness: stacked 1px shadows under the tile, like the hero layers. */
 const restingDepth =
-  "0 1px 0 #e4e8ef, 0 2px 0 #e4e8ef, 0 3px 0 #d8dde6, 0 4px 0 #d8dde6, 0 10px 16px -10px rgb(15 23 42 / 0.28)";
+  "0 1px 0 var(--tile-edge), 0 3px 0 var(--tile-depth), 0 8px 15px -9px var(--tile-shadow)";
 const liftedDepth = (color: string) =>
   `0 1px 0 ${color}, 0 2px 0 ${color}, 0 3px 0 ${color}cc, 0 4px 0 ${color}cc, 0 5px 0 ${color}99, 0 22px 30px -14px ${color}aa`;
 
@@ -68,6 +79,7 @@ function Tile({
   onSelect: (index: number) => void;
 }) {
   const { name } = elements[index];
+  const hoverTone = lifted ? hoverLogoTone[name] : undefined;
   const tech = technologies[name];
   const Icon = tech.icon;
 
@@ -85,29 +97,27 @@ function Tile({
         onBlur={onLeave}
         onClick={() => onSelect(index)}
         style={{
-          transform: lifted ? "translateY(-12px) rotateX(14deg) scale(1.06)" : "none",
           boxShadow: lifted ? liftedDepth(tech.color === "#0f172a" ? "#64748b" : tech.color) : restingDepth,
         }}
-        className={`relative isolate flex size-16 items-center justify-center overflow-hidden rounded-xl transition-[transform,box-shadow,background-color,opacity,filter] duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-[4.5rem] ${
-          lifted ? "bg-[#0b1120]" : "bg-white ring-1 ring-inset ring-border"
-        } ${dimmed ? "opacity-35 grayscale" : "opacity-100"}`}
+        className={`glass-sheen relative isolate flex size-20 items-center justify-center overflow-hidden rounded-2xl text-[#162c4d] backdrop-blur-sm before:-z-10 before:opacity-60 [--tile-edge:#b4cdee] [--tile-depth:#a0bbdf] [--tile-shadow:#26467580] dark:text-white dark:[--tile-edge:#3c5f8e] dark:[--tile-depth:#284873] dark:[--tile-shadow:#020817] transition-[transform,box-shadow,background-color,opacity,filter] duration-300 ease-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-24 ${
+          lifted
+            ? "[transform:translateY(-12px)_rotateX(14deg)_scale(1.06)] motion-safe:[animation:stack-tile-rotate_2.4s_ease-in-out_infinite] bg-white/75 ring-1 ring-inset ring-blue-400/65 dark:bg-[#3a5d89]/80 dark:ring-sky-200/70"
+            : technologyTileSurface
+        } ${dimmed ? "opacity-55" : "opacity-100"}`}
       >
         {lifted && (
           <span
             aria-hidden="true"
             className="absolute inset-0 -z-10"
-            style={{ background: `radial-gradient(circle at 50% 42%, ${onDark(tech.color)}55, transparent 65%)` }}
+            style={{ background: `radial-gradient(circle at 50% 42%, ${onDark(tech.color)}${hoverTone ? "25" : "55"}, transparent 65%)` }}
           />
         )}
         <Icon
           aria-hidden="true"
-          className="size-8 sm:size-9"
-          style={{ color: lifted ? onDark(tech.color) : tech.color }}
+          className={`size-9 sm:size-12 ${hoverTone ?? ""}`}
+          style={hoverTone ? undefined : { color: tech.color === "#0f172a" ? "currentColor" : tech.color }}
         />
-        <span className={`absolute left-1.5 top-1 font-mono text-[9px] leading-none ${lifted ? "text-white/45" : "text-muted-foreground/70"}`}>
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <span className={`absolute bottom-1 right-1.5 font-heading text-[10px] font-bold leading-none ${lifted ? "text-white/70" : "text-muted-foreground"}`}>
+        <span className={`absolute bottom-1.5 right-2 font-heading text-[11px] font-bold leading-none ${lifted ? "text-[#15345f] dark:text-white" : "text-[#315178] dark:text-sky-100/85"}`}>
           {symbols[name]}
         </span>
       </button>
@@ -150,8 +160,8 @@ export function StackTable() {
   const row = (copy: boolean) =>
     families.map((family, familyIndex) => (
       <Fragment key={`${copy ? "b" : "a"}-${family.key}`}>
-        {familyIndex > 0 && <span aria-hidden="true" className="h-10 w-px shrink-0 bg-border" />}
-        <div className="flex shrink-0 gap-2.5">
+        {!reducedMotion && familyIndex > 0 && <span aria-hidden="true" className="h-10 w-px shrink-0 bg-sky-100/20" />}
+        <div className={`flex gap-2.5 ${reducedMotion ? "flex-wrap" : "shrink-0"}`}>
           {family.items.map((name) => {
             const index = elements.findIndex((el) => el.name === name);
             const isLifted = index === hovered;
@@ -170,15 +180,18 @@ export function StackTable() {
           })}
         </div>
         {/* gap before the next copy of the row */}
-        {familyIndex === families.length - 1 && <span aria-hidden="true" className="h-10 w-px shrink-0 bg-border" />}
+        {!reducedMotion && familyIndex === families.length - 1 && <span aria-hidden="true" className="h-10 w-px shrink-0 bg-sky-100/20" />}
       </Fragment>
     ));
 
   return (
-    <div ref={rootRef} className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
+    <div ref={rootRef} className="group/stack relative isolate flex w-full flex-col gap-4 px-5 py-12 sm:px-8 sm:py-14 lg:flex-row lg:items-center lg:gap-10 lg:py-16 lg:pr-0 lg:pl-[max(2.5rem,calc((100%_-_72rem)/2))]">
       {/* One-line detail of the selected element */}
-      <div className="min-w-0 shrink-0 lg:w-[22rem]">
-        <div aria-live="polite" className="min-h-[3rem]">
+      <div className="min-w-0 shrink-0 lg:w-[19rem]">
+        <h2 className="mb-4 text-balance text-[clamp(2.25rem,4.2vw,3.4rem)] leading-[1.02] font-bold tracking-[-0.045em] text-[#0b1730] dark:text-white lg:-ml-7">
+          <SectionTitleWords text="Tecnologías que usamos" />
+        </h2>
+        <div aria-live="polite" className="hidden min-h-[3rem] lg:block">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={current.name}
@@ -186,10 +199,10 @@ export function StackTable() {
               animate={{ opacity: 1, y: 0 }}
               exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
               transition={{ duration: reducedMotion ? 0 : 0.2, ease: easeOut }}
-              className="text-[15px] leading-6 text-muted-foreground"
+              className="text-[15px] leading-6 text-slate-700 dark:text-slate-200"
             >
-              <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
-                <Icon aria-hidden="true" className="size-3.5" style={{ color: tech.color }} />
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0b1730] dark:text-white">
+                <Icon aria-hidden="true" className="size-3.5" style={{ color: tech.color === "#0f172a" ? "currentColor" : tech.color }} />
                 {tech.label}
               </span>
               {" · "}
@@ -203,19 +216,46 @@ export function StackTable() {
         </div>
       </div>
 
+      <ul className="grid grid-cols-3 gap-2 rounded-2xl bg-[radial-gradient(ellipse_at_top_right,#c7e0fd,transparent_75%)] p-2 sm:grid-cols-4 lg:hidden dark:bg-[radial-gradient(ellipse_at_top_right,#1d416b,transparent_75%)]">
+        {elements.map(({ name }) => {
+          const technology = technologies[name];
+          const Logo = technology.icon;
+          return (
+            <li key={name} className="glass-sheen relative isolate flex min-w-0 flex-col items-center justify-center gap-2 rounded-xl bg-white/55 px-1 py-3 text-center text-xs font-semibold text-foreground backdrop-blur-sm before:-z-10 before:opacity-60 dark:bg-sky-300/10">
+              <Logo
+                aria-hidden="true"
+                className={`size-6 ${hoverLogoTone[name] ?? ""}`}
+                style={hoverLogoTone[name] ? undefined : { color: technology.color === "#0f172a" ? "currentColor" : technology.color }}
+              />
+              {technology.label}
+            </li>
+          );
+        })}
+      </ul>
+
       {/* Infinite marquee (right → left), paused while hovering. Vertical padding leaves room for the lift. */}
-      <div className="group/marquee relative min-w-0 flex-1 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [overflow-x:clip]">
-        <div
-          className={`flex w-max py-5 ${
-            reducedMotion
-              ? ""
-              : "animate-[marquee_32s_linear_infinite] group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]"
-          }`}
-        >
-          {/* Two identical copies; trailing padding = gap so -50% loops seamlessly */}
-          <div className="flex shrink-0 items-center gap-4 pr-4">{row(false)}</div>
-          <div className="flex shrink-0 items-center gap-4 pr-4">{row(true)}</div>
+      <div className="group/marquee relative isolate hidden min-h-64 lg:flex min-w-0 flex-1 items-center sm:min-h-72">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_100%)]">
+          <div className="pointer-events-none absolute inset-0 z-10 opacity-55 dark:opacity-80"><HeroPixelField still /></div>
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,#dbeaff_16%,#aacdf4_52%,#7fb0e8_100%)] dark:bg-[linear-gradient(90deg,transparent_0%,#0b1a30_16%,#0f2340_52%,#173356_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_83%_12%,#dbeaffb3,transparent_68%),radial-gradient(ellipse_at_94%_100%,#bdd9fa66,transparent_67%)] dark:bg-[radial-gradient(ellipse_at_83%_12%,#194b8c66,transparent_68%),radial-gradient(ellipse_at_94%_100%,#204a7b55,transparent_67%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_50%,#0754ce33,transparent_64%)] dark:bg-[radial-gradient(ellipse_at_78%_50%,#387ed155,transparent_64%)] opacity-0 group-hover/marquee:opacity-100 group-focus-within/marquee:opacity-100 motion-safe:transition-opacity motion-safe:duration-300" />
         </div>
+        <div className={`w-full min-w-0 ${reducedMotion ? "" : "[mask-image:linear-gradient(to_right,transparent_0%,black_15%,black_100%)] [overflow-x:clip] focus-within:overflow-x-auto focus-within:[mask-image:none]"}`}>
+          <div
+            className={`flex py-5 ${
+              reducedMotion
+                ? ""
+                : "w-max animate-[marquee_32s_linear_infinite] group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]"
+            }`}
+          >
+            {/* Two identical copies; trailing padding = gap so -50% loops seamlessly */}
+            <div className={`flex items-center gap-4 ${reducedMotion ? "flex-wrap" : "shrink-0 pr-4"}`}>{row(false)}</div>
+            {!reducedMotion && <div className="flex shrink-0 items-center gap-4 pr-4">{row(true)}</div>}
+          </div>
+        </div>
+        {/* Fundido izquierdo: el contenido se disuelve en el blanco de la página */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[16%] bg-gradient-to-r from-[var(--home-canvas-color,var(--background))] to-transparent" />
       </div>
     </div>
   );

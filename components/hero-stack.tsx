@@ -14,13 +14,7 @@ import {
 import { Check, Code2, Database, MonitorSmartphone } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
-import {
-  SiNodedotjs,
-  SiPostgresql,
-  SiPython,
-  SiReact,
-  SiTypescript,
-} from "react-icons/si";
+import { SiPostgresql, SiPython, SiTypescript } from "react-icons/si";
 
 /*
  * Concept: "del código a tu operación".
@@ -37,8 +31,8 @@ const LIFT = Math.sin((57 * Math.PI) / 180); // screen pixels per px of translat
 
 const Z = { code: 0, data: 120, ui: 236 } as const;
 
-/* Timeline (one cycle per language) */
-const PHASE_MS = 600;
+/* Timeline (one cycle per language). Slow enough to read as a live system. */
+const PHASE_MS = 900;
 const PHASES = 7; // 0-2 typing · 3 data row · 5-6 UI updated
 const PULSE_DELAY = 1.2; // s after cycle start
 const PULSE_DURATION = 1.6;
@@ -100,15 +94,6 @@ const languages: {
     ],
   },
 ];
-
-/* Floating language badges (screen-aligned, always readable) */
-const badges = [
-  { key: "py", label: "Python", icon: SiPython, color: "#3776AB", className: "left-[3%] top-[7%]" },
-  { key: "ts", label: "TypeScript", icon: SiTypescript, color: "#3178C6", className: "left-[0%] top-[33%] lg:left-[-9%]" },
-  { key: "react", label: "React", icon: SiReact, color: "#149ECA", className: "left-[34%] top-[0%]" },
-  { key: "sql", label: "SQL", icon: SiPostgresql, color: "#4169E1", className: "left-[2%] top-[60%] lg:left-[-7%]" },
-  { key: "node", label: "Node.js", icon: SiNodedotjs, color: "#5FA04E", className: "left-[64%] top-[7%]" },
-] as const;
 
 /* ------------------------------------------------------------------ */
 
@@ -180,18 +165,18 @@ function LayerLabel({
   const y = useTransform(spread, (v) => -baseZ * v * LIFT);
   return (
     <motion.div
-      className="absolute flex -translate-y-1/2 items-center"
+      className="absolute hidden -translate-y-1/2 items-center sm:flex"
       style={{ left: S / 2 + HALF_DIAGONAL - 4, top: S / 2, y, opacity }}
     >
-      <span className="size-2 rounded-full border-2 border-brand bg-background" />
+      <span className="size-2 rounded-full border-2 border-sky-400 bg-[#112746]" />
       <span className="h-px w-5 bg-brand/50" />
-      <span className="flex items-center gap-2.5 whitespace-nowrap rounded-2xl border border-white/80 bg-background py-2 pl-2 pr-3.5 shadow-[0_14px_30px_-16px_oklch(0.2_0.07_258/0.35)]">
-        <span className="flex size-8 items-center justify-center rounded-xl bg-brand-soft text-brand">
+      <span className="flex items-center gap-2.5 whitespace-nowrap rounded-2xl border border-sky-200/20 bg-[#112746] py-2 pl-2 pr-3.5 shadow-[0_14px_30px_-16px_oklch(0.2_0.07_258/0.35)]">
+        <span className="flex size-8 items-center justify-center rounded-xl bg-sky-300/15 text-sky-200">
           <Icon className="size-4" />
         </span>
         <span>
-          <span className="block text-[13px] font-semibold leading-tight text-foreground">{title}</span>
-          <span className="block text-[11px] leading-tight text-muted-foreground">{children}</span>
+          <span className="block text-[13px] font-semibold leading-tight text-white">{title}</span>
+          <span className="block text-[11px] leading-tight text-slate-300">{children}</span>
         </span>
       </span>
     </motion.div>
@@ -231,6 +216,10 @@ export function HeroStack() {
   const scrollSpread = useTransform(scrollY, [0, 520], [0, 0.35], { clamp: true });
   const spread = useTransform([entrance, scrollSpread], ([e, s]: number[]) => e * (1 + (reducedMotion ? 0 : s)));
   const labelsOpacity = useTransform(entrance, [0.6, 1], [0, 1]);
+  const logoHidden = "inset(-18% 100% -18% 0%)";
+  const logoShown = "inset(-18% -18% -18% -18%)";
+  const baseLogoReveal = useTransform(entrance, [0.05, 0.56], [logoHidden, logoShown]);
+  const topLogoReveal = useTransform(entrance, [0.46, 1], [logoHidden, logoShown]);
 
   // Build pulse: a glowing ring that travels from the code to the interface.
   const pulse = useMotionValue(0);
@@ -248,46 +237,15 @@ export function HeroStack() {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className={`relative mx-auto h-[420px] w-full max-w-[34rem] select-none sm:h-[560px] lg:ml-auto ${inView ? "" : "hero-paused"}`}
+      className="relative mx-auto h-[clamp(17rem,80vw,21rem)] w-full max-w-[25rem] select-none sm:h-[500px] sm:max-w-[34rem] lg:h-[560px] lg:ml-auto"
     >
       {/* Soft glow as a gradient (no filter blur) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-6 top-16 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--brand)_14%,transparent),transparent)]" />
-
-      {/* Language badges */}
-      {badges.map(({ key, label, icon: Icon, color, className }, index) => {
-        const isActive = key === language.key;
-        return (
-          <motion.div
-            key={key}
-            className={`absolute z-10 ${className}`}
-            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: reducedMotion ? 0 : 0.9 + index * 0.08, ease: easeOut }}
-          >
-            <div
-              style={{ animationDuration: `${4 + index * 0.6}s` }}
-              className={`hero-float flex items-center gap-2 rounded-full border bg-background py-1.5 pl-1.5 pr-3 shadow-[0_10px_24px_-14px_oklch(0.2_0.07_258/0.35)] transition-[scale,border-color,box-shadow] duration-300 ${
-                isActive ? "scale-110 border-brand/40 ring-4 ring-brand/10" : "border-white/80"
-              }`}
-            >
-              <span
-                className="flex size-6 items-center justify-center rounded-full"
-                style={{ backgroundColor: `${color}1a` }}
-              >
-                <Icon className="size-3.5" style={{ color }} />
-              </span>
-              <span className={`text-[11px] font-semibold ${isActive ? "text-foreground" : "text-foreground/70"}`}>
-                {label}
-              </span>
-            </div>
-          </motion.div>
-        );
-      })}
+      <div className="pointer-events-none absolute inset-x-0 bottom-4 top-14 bg-[radial-gradient(ellipse_at_45%_65%,#2a9ffd24,transparent_68%)]" />
 
       {/* Scene */}
       <motion.div
-        className="hero-float absolute left-[30%] top-[66%] -translate-x-1/2 -translate-y-1/2 scale-[0.62] sm:left-[38%] sm:scale-100 lg:left-[37%] lg:scale-[0.86] xl:scale-[0.92]"
-        style={{ width: S, height: S, perspective: 1800, animationDuration: "6s" }}
+        className="absolute left-[32%] top-[68%] sm:top-[66%] -translate-x-1/2 -translate-y-1/2 scale-[0.59] max-[360px]:scale-[0.49] sm:left-[38%] sm:scale-100 lg:left-[37%] lg:scale-[0.91] xl:scale-[1.02]"
+        style={{ width: S, height: S, perspective: 1800 }}
       >
         <div
           className="relative size-full [transform-style:preserve-3d]"
@@ -334,25 +292,30 @@ export function HeroStack() {
                   </motion.div>
                 ))}
               </div>
-              <Image
-                src="/jrp-core-02-icono-color-fondo-oscuro.svg"
-                alt=""
-                width={44}
-                height={35}
-                priority
-                className="absolute bottom-5 right-5 h-auto w-11 opacity-90"
-              />
+              <motion.div
+                className="absolute right-5 bottom-5 w-11 opacity-90"
+                style={{ clipPath: reducedMotion ? logoShown : baseLogoReveal }}
+              >
+                <Image
+                  src="/jrp-core-02-icono-color-fondo-oscuro.svg"
+                  alt=""
+                  width={44}
+                  height={35}
+                  priority
+                  className="h-auto w-full"
+                />
+              </motion.div>
             </Slab>
           </Layer>
 
           {/* 2 · Data / API */}
           <Layer baseZ={Z.data} spread={spread}>
             <div
-              className="absolute inset-0 overflow-hidden border border-brand/35 bg-white/80 p-5 shadow-[0_0_40px_-14px_color-mix(in_oklab,var(--brand)_60%,transparent)]"
+              className="absolute inset-0 overflow-hidden border border-sky-300/30 bg-[#102440]/95 p-5 shadow-[0_0_40px_-14px_color-mix(in_oklab,var(--brand)_60%,transparent)]"
               style={{ borderRadius: R }}
             >
               <div className="mb-3 flex items-center justify-between">
-                <span className="h-2 w-16 rounded-full bg-foreground/60" />
+                <span className="h-2 w-16 rounded-full bg-white/60" />
                 <span className="h-2 w-8 rounded-full bg-brand/40" />
               </div>
               <div className="space-y-2">
@@ -362,12 +325,12 @@ export function HeroStack() {
                     <div
                       key={row}
                       className={`flex items-center gap-2 rounded-lg px-2 py-2 transition-colors duration-300 ${
-                        lit ? "bg-brand/15" : "bg-foreground/[0.04]"
+                        lit ? "bg-brand/15" : "bg-white/[0.04]"
                       }`}
                     >
-                      <span className={`size-2.5 rounded-full transition-colors duration-300 ${lit ? "bg-brand" : "bg-foreground/20"}`} />
-                      <span className={`h-1.5 rounded-full transition-colors duration-300 ${lit ? "w-20 bg-brand/70" : "w-16 bg-foreground/20"}`} />
-                      <span className="ml-auto h-1.5 w-8 rounded-full bg-foreground/15" />
+                      <span className={`size-2.5 rounded-full transition-colors duration-300 ${lit ? "bg-brand" : "bg-white/20"}`} />
+                      <span className={`h-1.5 rounded-full transition-colors duration-300 ${lit ? "w-20 bg-brand/70" : "w-16 bg-white/20"}`} />
+                      <span className="ml-auto h-1.5 w-8 rounded-full bg-white/15" />
                     </div>
                   );
                 })}
@@ -386,32 +349,46 @@ export function HeroStack() {
           {/* 3 · Interface */}
           <Layer baseZ={Z.ui} spread={spread}>
             <div
-              className="absolute inset-0 overflow-hidden border border-white bg-white/90 p-5 shadow-[0_30px_60px_-30px_oklch(0.2_0.07_258/0.45)]"
+              className="absolute inset-0 overflow-hidden border border-sky-300/45 bg-[#163257]/95 p-5 shadow-[0_30px_60px_-30px_oklch(0.2_0.07_258/0.45)]"
               style={{ borderRadius: R }}
             >
               <div className="flex items-center justify-between">
-                <span className="h-2.5 w-20 rounded-full bg-foreground/75" />
+                <span className="h-2.5 w-20 rounded-full bg-white/75" />
                 <span
                   className={`flex h-5 items-center rounded-full px-2 transition-colors duration-300 ${
-                    uiUpdated ? "bg-success/15" : "bg-foreground/[0.06]"
+                    uiUpdated ? "bg-success/15" : "bg-white/[0.06]"
                   }`}
                 >
-                  <span className={`size-2 rounded-full transition-colors duration-300 ${uiUpdated ? "bg-success" : "bg-foreground/25"}`} />
+                  <span className={`size-2 rounded-full transition-colors duration-300 ${uiUpdated ? "bg-success" : "bg-white/25"}`} />
                 </span>
               </div>
-              <div className="mt-4 flex h-24 items-end gap-2 rounded-xl bg-gradient-to-b from-brand-soft/60 to-transparent px-2.5 pb-2">
-                {[38, 54, 46, 68, 58].map((height, index) => (
-                  <span key={index} className="flex-1 rounded-t-[4px] bg-brand/30" style={{ height: `${height}%` }} />
-                ))}
-                <motion.span
-                  className="flex-1 rounded-t-[4px] bg-brand"
-                  initial={false}
-                  animate={{ height: uiUpdated ? "94%" : "30%" }}
-                  transition={{ duration: reducedMotion ? 0 : 0.5, ease: easeOut }}
-                />
+              <div className="mt-4 grid grid-cols-[5.75rem_minmax(0,1fr)] items-center gap-3">
+                <motion.div
+                  className="rounded-xl bg-[radial-gradient(ellipse_at_center,#54bbff30,transparent_72%)]"
+                  style={{ clipPath: reducedMotion ? logoShown : topLogoReveal }}
+                >
+                  <Image
+                    src="/jrp-core-02-icono-color-fondo-oscuro.svg"
+                    alt=""
+                    width={1025}
+                    height={824}
+                    className="h-auto w-full drop-shadow-[0_0_10px_#54bbff55]"
+                  />
+                </motion.div>
+                <div className="flex h-24 items-end gap-1.5 rounded-xl bg-gradient-to-b from-sky-400/15 to-transparent px-2 pb-2">
+                  {[38, 54, 46, 68, 58].map((height, index) => (
+                    <span key={index} className="flex-1 rounded-t-[3px] bg-brand/30" style={{ height: `${height}%` }} />
+                  ))}
+                  <motion.span
+                    className="flex-1 rounded-t-[3px] bg-brand"
+                    initial={false}
+                    animate={{ height: uiUpdated ? "94%" : "30%" }}
+                    transition={{ duration: reducedMotion ? 0 : 0.5, ease: easeOut }}
+                  />
+                </div>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <span className="h-9 rounded-lg border border-foreground/10 bg-background" />
+                <span className="h-9 rounded-lg border border-sky-200/20 bg-[#0c1d36]" />
                 <span
                   className={`h-9 rounded-lg transition-colors duration-300 ${uiUpdated ? "bg-success" : "bg-brand"}`}
                 />
@@ -423,7 +400,7 @@ export function HeroStack() {
         {/* Readable labels, aligned to each layer */}
         <LayerLabel baseZ={Z.ui} spread={spread} opacity={labelsOpacity} icon={MonitorSmartphone} title="Tu sistema">
           {uiUpdated ? (
-            <span className="inline-flex items-center gap-1 font-medium text-success">
+            <span className="inline-flex items-center gap-1 font-medium text-emerald-300">
               <Check className="size-3" strokeWidth={3} />
               Actualizado
             </span>

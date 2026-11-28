@@ -1,38 +1,28 @@
 export const VENDIA_FEATURES = [
   {
-    title: "Recargas y servicios",
-    description: "Amplía cada venta con recargas de tiempo aire y cobro de servicios desde el mismo flujo de caja.",
-    visual: "services",
-  },
-  {
-    title: "Múltiples ventas activas",
-    description: "Abre y administra varias operaciones al mismo tiempo sin perder productos, pagos ni el avance de cada cliente.",
-    visual: "sales",
-  },
-  {
     title: "Inventario en tiempo real",
     description: "Cada venta actualiza existencias al instante y ayuda a detectar faltantes antes de que afecten la operación.",
     visual: "inventory",
   },
   {
-    title: "Cierres y reportes claros",
-    description: "Consulta cortes por cajero, métodos de pago y rendimiento del negocio para tomar decisiones con datos reales.",
+    title: "Ve cuánto vendes y cuánto te queda",
+    description: "Compara tus ventas por semana o mes y revisa la utilidad, el ticket promedio y los productos más vendidos.",
     visual: "reports",
   },
 ] as const;
 
 export const BARBER_FEATURES = [
   {
-    title: "Agenda Inteligente por Estación",
-    description: "Visualización gráfica por día, semana y barbero. Evita empalmes y asigna duraciones personalizadas según el tipo de servicio.",
+    title: "Organiza las citas de cada barbero",
+    description: "Consulta la agenda por día o semana y mira qué barbero y qué estación están disponibles. Ajusta la duración según el servicio para evitar citas encimadas.",
   },
   {
     title: "Venta Cruzada de Productos Capilares",
     description: "Suma ceras, pomadas, aceites de barba y tónicos directo a la cuenta del cliente en un solo paso durante el checkout.",
   },
   {
-    title: "Cálculo Automático de Comisiones",
-    description: "Reporte transparente para cada barbero desglosando porcentaje por mano de obra y comisión por producto vendido.",
+    title: "Calcula las comisiones del equipo",
+    description: "Consulta cuánto le corresponde a cada barbero por los servicios que realizó y los productos que vendió.",
   },
   {
     title: "Historial de Estilo y Preferencias",

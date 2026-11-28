@@ -16,6 +16,7 @@ import {
   User,
 } from 'lucide-react';
 import { ScrollReveal, SectionEyebrow } from '@/components/product-page-shared';
+import { SectionTitleWords } from '@/components/section-title-words';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const WHATSAPP_NUMBER = '529861133052';
@@ -200,8 +201,8 @@ export function ContactForm({ defaultInterest = 'vendia' }: { defaultInterest?: 
               <div className="relative">
                 <SectionEyebrow tone="dark">Contacto directo</SectionEyebrow>
 
-                <h2 className="mt-4 font-heading text-[clamp(30px,3.6vw,42px)] leading-[1.05] text-white [text-wrap:balance]">
-                  Hablemos de tu proyecto.
+                <h2 className="title-on-dark mt-4 text-balance font-heading text-[clamp(30px,3.6vw,42px)] font-bold leading-[1.05] tracking-[-0.045em] text-white">
+                  <SectionTitleWords text="Hablemos de tu proyecto." />
                 </h2>
                 <p className="mt-4 text-[14.5px] leading-relaxed text-white/60">
                   Elige alguno de nuestros productos o cuéntanos qué necesitas construir.
@@ -556,7 +557,7 @@ export function ContactForm({ defaultInterest = 'vendia' }: { defaultInterest?: 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0068f9] px-6 py-3.5 text-[13.5px] font-semibold text-white shadow-[0_18px_36px_-18px_rgba(0,104,249,0.9)] transition-all hover:bg-[#024bb1] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                      className="glass-cta glass-cta-primary flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-[13.5px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {isSubmitting ? (
                         <>
@@ -567,10 +568,9 @@ export function ContactForm({ defaultInterest = 'vendia' }: { defaultInterest?: 
                         <>
                           <Send className="h-4 w-4" aria-hidden="true" />
                           <span>Enviar solicitud</span>
-                          <ArrowRight
-                            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                          />
+                          <span aria-hidden="true" className="glass-cta-icon grid size-8 shrink-0 place-items-center rounded-lg">
+                            <ArrowRight className="size-4" />
+                          </span>
                         </>
                       )}
                     </button>

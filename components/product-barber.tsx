@@ -1,118 +1,101 @@
-"use client";
-
-import Image from "next/image";
+import { ArrowDown, Scissors } from "lucide-react";
+import { ScrollReveal } from "@/components/product-page-shared";
+import { SectionTitleWords } from "@/components/section-title-words";
+import { AgendaPreview, CommissionsPreview } from "@/components/barber-feature-previews";
 import { BARBER_FEATURES } from "@/lib/product-features";
-import {
-  Scissors,
-  ArrowRight,
-  CalendarCheck,
-  Smartphone,
-  Users,
-  DollarSign
-} from 'lucide-react';
-import { ScrollReveal, SectionEyebrow } from "@/components/product-page-shared";
+
+const capabilities = [
+  { feature: BARBER_FEATURES[0], Preview: AgendaPreview, tilt: "-rotate-[3deg]" },
+  { feature: BARBER_FEATURES[2], Preview: CommissionsPreview, tilt: "rotate-[3deg]" },
+];
 
 export function ProductBarber() {
   return (
-    <section id="barber-pos" className="relative overflow-hidden py-20 lg:py-28">
-      <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8">
-        <ScrollReveal yOffset={28}>
-          <div className="mb-12 max-w-3xl sm:mb-16">
-            <SectionEyebrow className="mb-4">Barberías y estéticas</SectionEyebrow>
-            <h2 className="font-heading text-[clamp(34px,4.6vw,56px)] text-[#121722] [text-wrap:balance]">
-              Barbería: Gestión inteligente de citas, comisiones y venta cruzada.
-            </h2>
-            <p className="mt-5 text-[16px] leading-[1.6] text-[#777c86]">
-              Elimina las cancelaciones de último momento y los desacuerdos en el pago a estilistas. Un software todo en uno que coordina los sillones de trabajo, agenda citas sincronizadas y cobra los productos para barba y cabello en una sola pantalla.
-            </p>
-          </div>
-        </ScrollReveal>
-
-        {/* 2-Column Overview */}
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* Capabilities Column */}
-          <div className="order-2 flex flex-col justify-between space-y-3 lg:order-1 lg:col-span-5">
-            {BARBER_FEATURES.map((feat, idx) => (
-              <ScrollReveal key={idx} delay={0.1 + idx * 0.08} yOffset={20}>
-                <div className="rounded-[16px] border border-[#dce7f0] bg-[#f4f8fc] p-5 transition-colors hover:bg-[#e8f7fc]">
-                  <div className="mb-1.5 flex items-center gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] bg-white text-[11px] font-semibold text-[#0068f9]">
-                      {idx + 1}
-                    </span>
-                    <h4 className="text-[15px] font-semibold tracking-tight text-[#121722]">
-                      {feat.title}
-                    </h4>
-                  </div>
-                  <p className="pl-9 text-[13px] leading-relaxed text-[#777c86]">
-                    {feat.description}
-                  </p>
-                </div>
-              </ScrollReveal>
-            ))}
-
-            {/* Quick summary highlights */}
-            <ScrollReveal delay={0.4} yOffset={16}>
-              <div className="grid grid-cols-2 gap-3 rounded-[16px] border border-[#efefef] bg-white p-4 text-[12px]">
-                {[
-                  { Icon: CalendarCheck, label: 'Cero citas empalmadas', tint: '#0068f9' },
-                  { Icon: DollarSign, label: 'Comisiones exactas', tint: '#046645' },
-                  { Icon: Smartphone, label: 'Acceso móvil para barberos', tint: '#0074dd' },
-                  { Icon: Users, label: 'Historial de cada cliente', tint: '#0068f9' },
-                ].map(({ Icon, label, tint }) => (
-                  <div key={label} className="flex items-center gap-2 font-medium text-[#121722]">
-                    <span
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] bg-[#e8f7fc]"
-                      style={{ color: tint }}
-                    >
-                      <Icon className="h-3.5 w-3.5" />
-                    </span>
-                    <span>{label}</span>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
-          </div>
-
-          {/* Image Column */}
-          <div className="order-1 flex flex-col lg:order-2 lg:col-span-7">
-            <ScrollReveal delay={0.15} yOffset={32} className="h-full">
-              <div className="flex h-full flex-col justify-between overflow-hidden rounded-[16px] border border-[#efefef] bg-white shadow-[0_18px_40px_-24px_rgba(7,27,58,0.25)]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#dce7f0] bg-[#dceef8]">
-                  <Image
-                    src="/barbershop-showcase.jpg"
-                    alt="Software de gestión de citas y ventas para barberías"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute left-4 top-4 flex items-center gap-2 rounded-[100px] border border-[#efefef] bg-white px-3 py-1.5 text-[12px] font-medium text-[#121722] shadow-[0_8px_24px_-14px_rgba(7,27,58,0.35)]">
-                    <Scissors className="h-4 w-4 text-[#0074dd]" />
-                    <span>Control de agenda en tablet y smartphone</span>
-                  </div>
-                </div>
-
-                <div className="space-y-4 p-6 sm:p-7">
-                  <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                    <div>
-                      <h3 className="text-[18px] font-semibold text-[#121722]">Solución Integral Barber Pro</h3>
-                      <p className="mt-1 text-[13px] leading-relaxed text-[#777c86]">
-                        Barberías tradicionales, salones de grooming masculino y cadenas de estética
-                      </p>
-                    </div>
-                    <a
-                      href="#contacto"
-                      className="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[48px] bg-[#0068f9] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#024bb1] active:scale-[0.98]"
-                    >
-                      <span>Cotizar para mi Barbería</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
+    <>
+      <section
+        id="barber-pos"
+        aria-labelledby="barber-title"
+        className="relative isolate overflow-hidden px-5 pb-12 pt-14 sm:px-8 sm:pt-20 lg:px-10"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_65%_27rem_at_50%_9rem,#cfe4ff,transparent_75%)] dark:bg-[radial-gradient(ellipse_65%_27rem_at_50%_9rem,#153459,transparent_75%)]"
+        />
+        <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
+          <h1 id="barber-title" className="font-heading text-[clamp(4rem,23vw,13rem)] font-bold leading-[0.98] tracking-[-0.065em]">
+            <span className="hero-title-word inline-block">
+              <span className="hero-title-accent inline-block">Barbería</span>
+            </span>
+          </h1>
+          <p className="mt-2 max-w-2xl text-balance font-heading text-[clamp(1.95rem,6vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.04em]">
+            <SectionTitleWords
+              text="Gestiona tus citas"
+              accent="y comisiones."
+              accentClassName="font-accent text-[1.08em] font-normal italic tracking-[-0.02em]"
+            />
+          </p>
+          <p className="mt-5 max-w-lg text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
+            Estamos desarrollando un sistema para organizar la agenda por sillón y llevar las comisiones de tu equipo en un solo lugar.
+          </p>
+          <a
+            href="#barber-funciones"
+            className="glass-cta glass-cta-compact mt-6 inline-flex min-h-12 sm:mt-8 items-center justify-between gap-4 rounded-xl pl-4 pr-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:transition-colors"
+          >
+            Ver funciones en desarrollo
+            <span aria-hidden="true" className="glass-cta-icon grid size-8 shrink-0 place-items-center rounded-lg">
+              <ArrowDown className="size-4" />
+            </span>
+          </a>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="barber-funciones" aria-labelledby="barber-features-title" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
+        <h2 id="barber-features-title" className="mb-8 text-balance text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.05] tracking-[-0.045em]">
+          <SectionTitleWords text="Funciones en desarrollo" />
+        </h2>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:gap-6">
+          {capabilities.map(({ feature, Preview, tilt }) => (
+            <li key={feature.title}>
+              <ScrollReveal yOffset={20} className="h-full">
+                <article className="glass-sheen relative isolate flex h-full flex-col overflow-hidden rounded-3xl bg-[#0b1730]/95 backdrop-blur-xl before:-z-10 before:opacity-30 bg-[radial-gradient(ellipse_at_top_right,#225da5_0%,#122d57_44%,transparent_78%)] p-6 text-white shadow-[0_16px_36px_-24px_#133965a6] sm:p-8 dark:bg-[#0c1b31] dark:bg-[radial-gradient(ellipse_at_top_right,#183f71_0%,#102841_44%,transparent_78%)]">
+
+                  <h3 className="text-balance text-[clamp(1.5rem,2.6vw,2.1rem)] font-bold leading-[1.08] tracking-[-0.04em]">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-3 max-w-md text-[15px] leading-6 text-blue-100">{feature.description}</p>
+                  <div className="mt-auto pt-6">
+                    <div aria-hidden="true" className={`rounded-lg bg-[#f6faff] p-3 text-sm text-[#183461] sm:p-4 dark:bg-[#142842] dark:text-sky-50 ${tilt}`}>
+                      <Preview />
+                    </div>
+                  </div>
+                </article>
+              </ScrollReveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="barber-soon-title" className="relative isolate px-5 pb-20 pt-12 text-center sm:px-8 sm:pb-28 sm:pt-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-full max-w-5xl -translate-x-1/2 bg-[radial-gradient(ellipse_closest-side_at_50%_46%,#cce2fd_0%,#d4e8ff80_45%,transparent_100%)] dark:bg-[radial-gradient(ellipse_closest-side_at_50%_46%,#16375c_0%,#16375c70_46%,transparent_100%)]"
+        />
+        <ScrollReveal yOffset={18} className="mx-auto max-w-5xl">
+          <div aria-hidden="true" className="relative mx-auto mb-7 h-14 w-28">
+            <span className="absolute bottom-0 left-3 h-9 w-1.5 -rotate-12 rounded-full bg-[#6b97c7] dark:bg-[#4776a5]" />
+            <span className="absolute bottom-0 right-3 h-9 w-1.5 rotate-12 rounded-full bg-[#6b97c7] dark:bg-[#4776a5]" />
+            <span className="barber-construction-stripes absolute inset-x-0 top-2 grid h-8 place-items-center rounded-md shadow-[0_6px_14px_-8px_#174581]">
+              <Scissors className="size-6 rounded-full bg-[#f2f8ff] p-1 text-[#1757a5]" />
+            </span>
+          </div>
+          <h2 id="barber-soon-title" className="inline-block bg-linear-to-br from-[#0754ce] to-[#086c9f] bg-clip-text px-[0.06em] pb-[0.08em] text-[clamp(2.25rem,7.8vw,5.25rem)] font-bold leading-[1.07] tracking-[-0.055em] text-transparent dark:from-[#91c9ff] dark:to-[#5bdaf6]">
+            Próximamente
+          </h2>
+          <p className="mx-auto mt-3 max-w-md text-pretty text-[15px] leading-7 text-muted-foreground">
+            Barbería sigue en desarrollo. Aquí compartiremos las novedades cuando estén listas.
+          </p>
+        </ScrollReveal>
+      </section>
+    </>
   );
 }

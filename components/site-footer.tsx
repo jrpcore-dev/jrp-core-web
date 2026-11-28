@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { ArrowUp, Mail } from "lucide-react";
 import type { IconType } from "react-icons";
 import { FaFacebookF, FaWhatsapp } from "react-icons/fa6";
@@ -29,20 +30,20 @@ const linkGroups = [
   },
 ];
 
-const headingClass = "font-mono text-xs font-medium uppercase tracking-[0.16em] text-slate-400";
+const headingClass = "font-mono text-xs font-medium uppercase tracking-[0.16em] text-slate-300";
 const linkClass =
-  "group inline-flex items-center gap-2 text-sm leading-6 sm:text-[15px] text-slate-300/85 transition-colors duration-200 hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300";
+  "group inline-flex items-center gap-2 text-sm leading-6 sm:text-[15px] text-slate-200/90 transition-colors duration-200 hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300";
 
 export function SiteFooter() {
   return (
-    <footer className="relative isolate overflow-hidden bg-slate-950 text-slate-50">
+    <footer className="site-footer relative isolate overflow-hidden bg-[#071225] text-slate-50">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_0%,color-mix(in_oklab,var(--brand)_24%,transparent),transparent_45%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_18rem_10rem_at_50%_26%,#1475bc35,transparent_78%)] [mask-image:linear-gradient(to_bottom,transparent,black_4rem)] lg:bg-[radial-gradient(ellipse_24rem_12rem_at_23%_48%,#1475bc35,transparent_78%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.09] [background-image:linear-gradient(rgba(160,195,255,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(160,195,255,0.3)_1px,transparent_1px)] [background-size:54px_54px] [mask-image:radial-gradient(ellipse_at_50%_0%,black,transparent_72%)]"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.045] [background-image:linear-gradient(rgba(160,195,255,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(160,195,255,0.3)_1px,transparent_1px)] [background-size:54px_54px] [mask-image:radial-gradient(ellipse_at_63%_74%,black,transparent_70%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
@@ -52,7 +53,7 @@ export function SiteFooter() {
           <Link
             href="/#soluciones"
             aria-label="JRP Core, volver al inicio"
-            className="group flex flex-col items-center gap-4 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-8 focus-visible:ring-offset-slate-950"
+            className="group flex flex-col items-center gap-4 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-8 focus-visible:ring-offset-[#071225]"
           >
             <Image
               src="/jrp-core-02-icono-color-fondo-oscuro.svg"
@@ -124,15 +125,18 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom line */}
-        <div className="flex flex-col-reverse items-center gap-4 pb-8 pt-0 text-xs text-slate-500 sm:flex-row sm:justify-between">
+        <div className="flex flex-col items-center gap-4 pb-8 pt-0 text-xs text-slate-500 sm:flex-row sm:justify-between">
           <span>© 2026 JRP Core. Todos los derechos reservados.</span>
-          <Link
-            href="/#soluciones"
-            className="group hidden items-center gap-1.5 rounded-full px-2 py-1 font-medium text-slate-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:inline-flex"
-          >
-            Volver arriba
-            <ArrowUp aria-hidden="true" className="size-3.5 transition-transform group-hover:-translate-y-0.5" />
-          </Link>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <Link
+              href="/#soluciones"
+              className="group hidden items-center gap-1.5 rounded-full px-2 py-1 font-medium text-slate-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:inline-flex"
+            >
+              Volver arriba
+              <ArrowUp aria-hidden="true" className="size-3.5 transition-transform group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
