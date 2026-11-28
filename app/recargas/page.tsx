@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Check, ChevronDown, Monitor, ShoppingCart, Smartphone } from "lucide-react";
 import { FaSpotify, FaWhatsapp, FaYoutube } from "react-icons/fa6";
+import { HeroPixelField } from "@/components/hero-pixel-field";
 import { ScrollReveal } from "@/components/product-page-shared";
 import { RecargasCalculator } from "@/components/recargas-calculator";
 import { SectionTitleWords } from "@/components/section-title-words";
@@ -16,6 +17,9 @@ export const metadata: Metadata = {
 const whatsappUrl = "https://wa.me/529861133052?text=Hola%20JRP%20Core%2C%20quiero%20ofrecer%20recargas%2C%20pagos%20de%20servicios%20y%20tarjetas%20de%20regalo%20en%20mi%20negocio.";
 
 const commissionUrl = "https://wa.me/529861133052?text=Hola%20JRP%20Core%2C%20quiero%20conocer%20las%20comisiones%20y%20condiciones%20para%20ofrecer%20recargas%20en%20mi%20negocio.";
+
+const catalogGlass =
+  "glass-sheen glass-card-edge relative isolate overflow-hidden rounded-xl bg-[#f8fbff]/80 bg-[radial-gradient(ellipse_at_85%_22%,#bdd9facc,transparent_72%)] backdrop-blur-xl before:-z-10 sm:rounded-2xl sm:shadow-[0_5px_14px_-5px_#1837612e,0_20px_36px_-24px_#18376152] dark:bg-[#0b1730]/70 dark:bg-[radial-gradient(ellipse_at_85%_22%,#204a7bcc,transparent_72%)]";
 
 const categories = [
   {
@@ -157,6 +161,9 @@ export default function RecargasPage() {
       <main className="home-canvas">
         <section className="mx-auto max-w-6xl px-5 pb-12 pt-6 sm:px-8 sm:pt-10">
           <div className="glass-sheen relative isolate grid items-center gap-5 overflow-hidden rounded-3xl bg-[#0b1730]/95 backdrop-blur-xl before:-z-10 before:opacity-40 lg:gap-12 bg-[radial-gradient(ellipse_at_85%_15%,#194b8c,transparent_68%)] px-4 py-8 text-white sm:p-12 lg:grid-cols-[1.12fr_1fr]">
+            <div className="pointer-events-none absolute inset-0 -z-10 opacity-80 [mask-image:linear-gradient(110deg,#0003_5%,#000_72%)]">
+              <HeroPixelField still />
+            </div>
             <div className="contents lg:block">
               <h1 className="title-on-dark text-balance text-[clamp(2.4rem,8vw,4.25rem)] lg:max-w-[16ch] font-bold leading-[1.04] tracking-[-0.045em]">
                 <SectionTitleWords
@@ -214,7 +221,7 @@ export default function RecargasPage() {
           <div className="mt-7 grid gap-4 lg:grid-cols-3">
             {categories.map(({ title, description, brands, features, rate, kind }, index) => (
               <ScrollReveal key={title} delay={index * 0.08} yOffset={22} viewportAmount={0.25}>
-                <div className="glass-sheen group relative isolate flex h-full flex-col overflow-hidden rounded-xl bg-[#f8fbff]/80 bg-[radial-gradient(ellipse_at_85%_22%,#bdd9facc,transparent_72%)] p-5 backdrop-blur-xl before:-z-10 motion-safe:transition-shadow motion-safe:duration-200 hover:shadow-[0_16px_36px_-24px_#18346166] sm:rounded-2xl sm:p-6 sm:shadow-[0_5px_14px_-5px_#1837612e,0_20px_36px_-24px_#18376152] dark:bg-[#0b1730]/70 dark:bg-[radial-gradient(ellipse_at_85%_22%,#204a7bcc,transparent_72%)]">
+                <div className={`${catalogGlass} group flex h-full flex-col p-5 motion-safe:transition-shadow motion-safe:duration-200 hover:shadow-[0_16px_36px_-24px_#18346166] sm:p-6`}>
                   <div className="border-b border-blue-300/35 pb-4 text-[#0b1730] dark:border-sky-300/15 dark:text-white">
                     <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h3>
                     <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-medium text-[#244569] dark:text-blue-100">
@@ -257,9 +264,9 @@ export default function RecargasPage() {
             <ScrollReveal yOffset={22} viewportAmount={0.2}>
               <section aria-labelledby="recargas-cobertura" className="flex h-full flex-col items-start rounded-3xl bg-[#0b1730] bg-[radial-gradient(ellipse_at_88%_12%,#204d88,transparent_74%)] p-6 text-white sm:p-8">
                 <p aria-hidden="true" className="text-6xl font-bold leading-none tracking-tight text-sky-200 sm:text-7xl">100+</p>
-                <h3 id="recargas-cobertura" className="mt-3 text-2xl font-semibold tracking-tight">Más de 100 compañías para pago de servicios</h3>
+                <h3 id="recargas-cobertura" className="mt-3 text-2xl font-semibold tracking-tight">Más de 100 compañías de telefonía y servicios</h3>
                 <p className="mt-3 max-w-md text-sm leading-6 text-blue-100">
-                  Recibos de luz, agua, internet, televisión y telefonía. Consulta cuáles puedes cobrar desde tu comercio con JRP Core.
+                  Ofrece recargas de tiempo aire y cobra recibos de luz, agua, internet y televisión desde tu comercio.
                 </p>
                 <ul className="mt-4 flex flex-wrap gap-1.5 text-xs font-medium text-sky-100">
                   {["Luz", "Agua", "Internet", "Televisión", "Telefonía"].map((service) => (
@@ -279,7 +286,7 @@ export default function RecargasPage() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.08} yOffset={22} viewportAmount={0.2}>
-              <section aria-labelledby="recargas-comisiones" className="flex h-full flex-col items-start rounded-3xl border border-blue-100 dark:border-[#2b466a] bg-[#edf5ff] dark:bg-[#182f4c] p-6 sm:p-8">
+              <section aria-labelledby="recargas-comisiones" className={`${catalogGlass} flex h-full flex-col items-start p-6 sm:p-8`}>
                 <h3 id="recargas-comisiones" className="text-2xl font-semibold tracking-tight text-[#0b1730] dark:text-slate-100">¿Cuánto puedes ganar por venta?</h3>
                 <RecargasCalculator categories={categories.filter(({ rate }) => rate > 0).map(({ kind, title, rate }) => ({ kind, title, rate }))} />
                 <a href={commissionUrl} className="glass-cta glass-cta-primary inline-flex min-h-12 items-center justify-between gap-3 rounded-xl pl-4 pr-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:transition-colors mt-5">

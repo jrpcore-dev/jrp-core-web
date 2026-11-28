@@ -40,29 +40,28 @@ const services = [
 const previews = { web: ServiceConsolePreview, pos: ServiceDesktopPreview, automation: ServiceAutomationPreview, crm: ServiceCrmPreview };
 
 const stages = {
-  web: "bg-[radial-gradient(ellipse_at_78%_32%,#bdd9facc,transparent_66%)] dark:bg-[#12294a]/70 dark:bg-[radial-gradient(ellipse_at_95%_8%,#204a7bcc,transparent_68%)]",
   pos: "bg-[radial-gradient(ellipse_at_52%_74%,#bad4f4cc,transparent_72%)] dark:bg-[#0b1730]/70 dark:bg-[radial-gradient(ellipse_at_52%_110%,#245789cc,transparent_79%)]",
+  web: "bg-[radial-gradient(ellipse_at_78%_32%,#bdd9facc,transparent_66%)] dark:bg-[#12294a]/70 dark:bg-[radial-gradient(ellipse_at_95%_8%,#204a7bcc,transparent_68%)]",
   automation: "bg-[radial-gradient(ellipse_at_32%_44%,#c2ddf7cc,transparent_70%)] dark:bg-[#0b1730]/70 dark:bg-[radial-gradient(ellipse_at_32%_44%,#204a7bcc,transparent_70%)]",
   crm: "bg-[radial-gradient(ellipse_at_66%_46%,#c8def8cc,transparent_70%)] dark:bg-[#0b1730]/70 dark:bg-[radial-gradient(ellipse_at_66%_46%,#243f63cc,transparent_70%)]",
 };
 
 function ServiceFeature({ service, reverse }: { service: (typeof services)[number]; reverse: boolean }) {
   const type = service.visual;
-  const centered = type === "web";
   const Preview = previews[type];
   const contactUrl = `https://wa.me/529861133052?text=${encodeURIComponent(`Hola JRP Core, me interesa cotizar: ${service.label}.`)}`;
 
   return (
     <article aria-labelledby={`servicio-${type}`} className="grid items-center gap-6 py-8 sm:gap-8 sm:py-10 md:grid-cols-12 lg:gap-12">
-      <div className={`contents md:block md:min-w-0 md:col-span-5 ${centered ? "text-center" : ""} ${reverse ? "md:order-last" : ""}`}>
+      <div className={`contents md:block md:min-w-0 md:col-span-5 text-center ${reverse ? "md:order-last" : ""}`}>
         <div className="min-w-0">
           <h3 id={`servicio-${type}`} className="text-balance font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-strong">
             {service.label}
           </h3>
-          <p className={`mt-3 max-w-[18ch] text-balance font-heading text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.06] font-bold tracking-[-0.043em] text-foreground ${centered ? "mx-auto" : ""}`}>{service.title}</p>
-          <p className={`mt-3 max-w-sm text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7 ${centered ? "mx-auto" : ""}`}>{service.description}</p>
+          <p className="mx-auto mt-3 max-w-[18ch] text-balance font-heading text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.06] font-bold tracking-[-0.043em] text-foreground">{service.title}</p>
+          <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">{service.description}</p>
         </div>
-        <div className={`responsive-actions order-last flex flex-wrap items-center gap-2 md:mt-5 ${centered ? "justify-center" : "max-md:justify-center"}`}>
+        <div className="responsive-actions order-last flex flex-wrap items-center justify-center gap-2 md:mt-5">
           <a
             href={contactUrl}
             target="_blank"
@@ -79,7 +78,7 @@ function ServiceFeature({ service, reverse }: { service: (typeof services)[numbe
           </a>
         </div>
       </div>
-      <div className={`glass-sheen @container relative flex min-w-0 items-center overflow-hidden rounded-xl bg-[#f8fbff]/80 px-4 py-4 backdrop-blur-xl sm:rounded-2xl sm:shadow-[0_5px_14px_-5px_rgba(24,55,97,0.18),0_20px_36px_-24px_rgba(24,55,97,0.32)] sm:px-8 sm:py-8 md:col-span-7 lg:min-h-[17rem] dark:sm:shadow-[0_22px_50px_-40px_rgba(0,0,0,0.85)] ${stages[type]}`}>
+      <div className={`@container relative flex min-w-0 items-center overflow-hidden rounded-xl px-4 py-4 sm:rounded-2xl sm:px-8 sm:py-8 md:col-span-7 lg:min-h-[17rem] glass-sheen glass-card-edge bg-[#f8fbff]/80 backdrop-blur-xl sm:shadow-[0_5px_14px_-5px_rgba(24,55,97,0.18),0_20px_36px_-24px_rgba(24,55,97,0.32)] dark:sm:shadow-[0_22px_50px_-40px_rgba(0,0,0,0.85)] ${stages[type]}`}>
         <div className={`relative mx-auto w-full max-w-[33rem] ${type === "pos" || type === "crm" ? "max-sm:[zoom:0.78]" : ""}`} aria-hidden="true"><Preview /></div>
       </div>
     </article>
@@ -89,7 +88,7 @@ function ServiceFeature({ service, reverse }: { service: (typeof services)[numbe
 
 export function ServicesSection() {
   return (
-    <section id="sistemas" aria-labelledby="services-title" className="scroll-mt-20 overflow-x-clip bg-[#e9f2fc] px-5 pt-9 pb-16 sm:px-8 sm:pt-12 sm:pb-20 lg:px-10 dark:bg-[#0b1a30]">
+    <section id="sistemas" aria-labelledby="services-title" className="scroll-mt-20 overflow-x-clip px-5 pt-9 pb-16 sm:px-8 sm:pt-12 sm:pb-20 lg:px-10">
       <div className="mx-auto max-w-6xl">
         <h2 id="services-title" className="mb-7 max-w-3xl text-balance text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.04] font-bold tracking-[-0.045em] text-foreground sm:mb-9">
           <SectionTitleWords text="¿Qué quieres mejorar en tu negocio?" />

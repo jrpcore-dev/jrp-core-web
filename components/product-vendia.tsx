@@ -695,10 +695,10 @@ export function ProductVendia() {
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_65%_27rem_at_50%_9rem,#cfe4ff,transparent_75%)] dark:bg-[radial-gradient(ellipse_65%_27rem_at_50%_9rem,#153459,transparent_75%)]"
         />
         <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
-          <h1 id="vendia-title" className="vendia-wordmark relative isolate font-heading text-[clamp(5rem,27vw,14rem)] font-bold leading-[0.98] tracking-[-0.065em]">
+          <h1 id="vendia-title" className="relative isolate font-heading text-[clamp(5rem,27vw,14rem)] font-bold leading-[0.98] tracking-[-0.065em]">
             <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 size-[2.45em] -translate-x-1/2 -translate-y-1/2 sm:size-[2.7em] bg-[url('/vendia/mark-transparent.svg')] bg-contain bg-center bg-no-repeat -z-10 opacity-[0.21] dark:opacity-[0.31]" />
             <span className="hero-title-word inline-block">
-              <span className="hero-title-accent inline-block">Vendia</span>
+              <span className="hero-title-gradient product-wordmark inline-block">Vendia</span>
             </span>
           </h1>
           <p className="mt-2 max-w-2xl text-balance font-heading text-[clamp(1.95rem,6vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.04em] text-foreground">

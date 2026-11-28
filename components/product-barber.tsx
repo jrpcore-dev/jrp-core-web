@@ -24,7 +24,7 @@ export function ProductBarber() {
         <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
           <h1 id="barber-title" className="font-heading text-[clamp(4rem,23vw,13rem)] font-bold leading-[0.98] tracking-[-0.065em]">
             <span className="hero-title-word inline-block">
-              <span className="hero-title-accent inline-block">Barbería</span>
+              <span className="hero-title-gradient product-wordmark inline-block">Barbería</span>
             </span>
           </h1>
           <p className="mt-2 max-w-2xl text-balance font-heading text-[clamp(1.95rem,6vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.04em]">

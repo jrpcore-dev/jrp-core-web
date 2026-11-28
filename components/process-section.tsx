@@ -149,13 +149,9 @@ export function ProcessSection() {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-3 lg:flex-row lg:gap-6 lg:items-end lg:justify-between">
           <div>
-            <p className="inline-flex items-center gap-3 font-mono text-[13px] font-medium text-brand">
-              <span aria-hidden="true" className="h-px w-8 bg-brand/60" />
-              03 / cómo trabajamos
-            </p>
             <h2
               id="process-title"
-              className="mt-3 max-w-[20ch] lg:mt-5 text-balance text-[clamp(2.2rem,4.6vw,3.75rem)] font-bold leading-[1.03] tracking-[-0.045em] text-foreground"
+              className="max-w-[20ch] text-balance text-[clamp(2.2rem,4.6vw,3.75rem)] font-bold leading-[1.03] tracking-[-0.045em] text-foreground"
             >
               <SectionTitleWords
                 text="Tú te enfocas en tu negocio."

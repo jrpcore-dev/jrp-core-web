@@ -81,6 +81,26 @@
   50% { transform: translateY(-12px) rotateX(14deg) rotateY(7deg) scale(1.06); }
 }
 
+@media (width < 40rem) {
+  .glass-sheen.glass-card-edge {
+    border-color: transparent;
+    background-color: #f8fbfff2;
+    background-image: radial-gradient(ellipse at 18% 0%, #ffffffeb, transparent 55%), linear-gradient(155deg, #f8fbffcc 20%, #cee2fcba 100%);
+    box-shadow: 0 14px 28px -16px #345b8ca0;
+  }
+
+  .glass-sheen.glass-card-edge::before {
+    opacity: 0.35;
+  }
+
+  .dark .glass-sheen.glass-card-edge {
+    border-color: transparent;
+    background-color: #11233de8;
+    background-image: radial-gradient(ellipse at 18% 0%, #94c8ff22, transparent 54%), linear-gradient(155deg, #1c3656b3, #132742 88%);
+    box-shadow: 0 14px 28px -16px #030b19;
+  }
+}
+
 /*
  * CTA system: one pill with a glossy disc, used by every button on the site.
  * Kept outside @layer components so it wins over the radius utilities that
@@ -278,22 +298,12 @@
   --hero-accent-glint: #f2fbff;
 }
 
-.vendia-wordmark .hero-title-accent {
-  --hero-accent-start: #0063fda6;
-  --hero-accent-end: #123f8bc7;
-  --hero-accent-glint: #68aaffbd;
-  background-image:
-    linear-gradient(180deg, transparent 45%, #d8eaffa6 100%),
-    linear-gradient(105deg, var(--hero-accent-start), var(--hero-accent-end) 33%, var(--hero-accent-glint) 50%, var(--hero-accent-start) 67%, var(--hero-accent-end));
+.hero-title-gradient.product-wordmark {
+  background-image: linear-gradient(180deg, #0b3f9e 12%, #0754ce 39%, #2877d1 52%, #0d55b9 69%, #0b3f9e 98%);
 }
 
-.dark .vendia-wordmark .hero-title-accent {
-  --hero-accent-start: #78b7fcd9;
-  --hero-accent-end: #387ed1cf;
-  --hero-accent-glint: #b5dcffeb;
-  background-image:
-    linear-gradient(180deg, transparent 45%, #142f53a6 100%),
-    linear-gradient(105deg, var(--hero-accent-start), var(--hero-accent-end) 33%, var(--hero-accent-glint) 50%, var(--hero-accent-start) 67%, var(--hero-accent-end));
+.dark .hero-title-gradient.product-wordmark {
+  background-image: linear-gradient(180deg, #cdeaff 12%, #9fd2ff 37%, #639fe6 54%, #b1ddff 70%, #74aff4 98%);
 }
 
 /* Metallic heading for section titles across the site. */
