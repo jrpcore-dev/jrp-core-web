@@ -4,6 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@utility filum-mockup {
+  font-family: var(--font-geist-sans), sans-serif;
+  @variant dark {
+    mask-image: linear-gradient(to bottom, black 76%, transparent);
+  }
+}
+
+@utility filum-title {
+  font-family: var(--font-filum-bitter), serif;
+}
+
 .barber-construction-stripes {
   background-image: linear-gradient(135deg, #2a6bba 25%, #b9dbff 25% 50%, #2a6bba 50% 75%, #b9dbff 75%);
   background-size: 32px 32px;

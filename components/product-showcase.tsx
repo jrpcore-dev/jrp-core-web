@@ -247,7 +247,7 @@ function LaptopDemo({
             <span className="size-1.5 rounded-full bg-amber-300 sm:size-2" />
             <span className="size-2 rounded-full bg-emerald-300 sm:size-2" />
             <span className="ml-2 flex h-3 flex-1 items-center rounded bg-slate-700/80 px-2 text-[5px] text-slate-400 sm:h-4 sm:text-[7px]">
-              agenda.barberia
+              Filum
             </span>
           </div>
         )}
