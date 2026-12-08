@@ -2,14 +2,13 @@
 
 import {
   ArrowRight,
-  CalendarDays,
   Check,
-  Clock3,
-  UserRound,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import { FilumAppointmentsMotion } from "@/components/filum-appointments-motion";
 import { HeroPixelField } from "@/components/hero-pixel-field";
+import { RestaurantTabletPreview } from "@/components/restaurant-tablet-preview";
 import { SectionTitleWords } from "@/components/section-title-words";
 import { VendiaTerminal } from "@/components/vendia-terminal";
 
@@ -36,7 +35,7 @@ const products = [
     name: "Barbería",
     category: "CRM para barberías",
     status: "Próximamente",
-    caption: "vista previa · agenda",
+    caption: "Vista previa · Filum",
     claim: "Agenda, clientes y comisiones sin hojas de cálculo.",
     benefits: [
       "Agenda por estación y por barbero",
@@ -47,87 +46,23 @@ const products = [
     cta: "Avísame cuando salga",
     secondary: "Ver avance",
   },
+  {
+    id: "restaurantes",
+    name: "Restaurantes",
+    category: "Gestión para restaurantes",
+    status: "En desarrollo",
+    caption: "Vista previa · tablet",
+    claim: "Organiza el servicio desde el salón hasta la cocina.",
+    benefits: [
+      "Control de mesas y pedidos",
+      "Comandas para el equipo de cocina",
+      "Seguimiento de cada pedido",
+    ],
+    prompt: "Hola JRP Core, quiero recibir novedades del sistema para restaurantes.",
+    cta: "Avísame cuando salga",
+    secondary: "Ver avance",
+  },
 ] as const;
-
-function BarberiaScreen({ reduceMotion }: { reduceMotion: boolean }) {
-  const times = ["09:00", "10:00", "11:00", "12:00"];
-  return (
-    <div className="grid h-full grid-cols-[minmax(0,1fr)_minmax(92px,0.72fr)] bg-slate-50 text-slate-700 sm:grid-cols-[minmax(0,1fr)_minmax(128px,0.72fr)]">
-      <div className="min-w-0 p-2.5 sm:p-4">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <p className="text-[8px] font-semibold text-slate-800 sm:text-[10px]">Agenda de hoy</p>
-            <p className="mt-0.5 text-[6px] text-slate-400 sm:text-[8px]">Estaciones y citas</p>
-          </div>
-          <span className="rounded-md border border-slate-200 bg-white px-2 py-1 text-[6px] text-slate-400 sm:text-[8px]">Semana</span>
-        </div>
-        <div className="mt-2.5 grid grid-cols-[28px_repeat(4,minmax(0,1fr))] gap-1 sm:mt-4 sm:grid-cols-[36px_repeat(4,minmax(0,1fr))] sm:gap-1.5">
-          <span />
-          {["Lun", "Mar", "Mié", "Jue"].map((day, index) => (
-            <span key={day} className={`rounded-sm py-1 text-center text-[6px] font-medium sm:rounded-md sm:text-[8px] ${index === 1 ? "bg-brand text-white" : "bg-white text-slate-400"}`}>{day}</span>
-          ))}
-          {times.map((time, row) => (
-            <div key={time} className="contents">
-              <span className="py-1 text-[6px] text-slate-400 sm:text-[8px]">{time}</span>
-              {[0, 1, 2, 3].map((column) => {
-                const selected = row === 1 && column === 1;
-                return (
-                  <span
-                    key={column}
-                    className={`relative h-8 rounded-sm border sm:h-10 sm:rounded-md ${selected ? "border-brand/30 bg-brand-soft/60" : "border-slate-200/80 bg-white"}`}
-                  >
-                    {selected && (
-                      <motion.span
-                        initial={reduceMotion ? false : { opacity: 0, scale: 0.85, y: 4 }}
-                        whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.5 }}
-                        transition={{ duration: reduceMotion ? 0 : 0.35, delay: reduceMotion ? 0 : 0.35 }}
-                        className="absolute inset-x-0.5 top-0.5 flex h-[calc(100%_-_0.25rem)] items-center justify-center rounded-sm bg-brand px-0.5 text-[5px] font-medium leading-tight text-white sm:inset-x-1 sm:top-1 sm:h-[calc(100%_-_0.5rem)] sm:rounded-md sm:text-[7px]"
-                      >
-                        Cita
-                      </motion.span>
-                    )}
-                  </span>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex min-w-0 flex-col border-l border-slate-200 bg-white p-2.5 sm:p-4">
-        <div className="flex items-center gap-1.5 border-b border-slate-100 pb-2">
-          <CalendarDays aria-hidden="true" className="size-3 text-brand sm:size-4" />
-          <span className="text-[7px] font-semibold text-slate-700 sm:text-[9px]">Nueva cita</span>
-        </div>
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: 8 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : 0.5 }}
-          className="mt-2 flex items-center gap-1.5 rounded-md bg-brand-soft/50 p-1.5 sm:mt-3 sm:gap-2 sm:rounded-lg sm:p-2"
-        >
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-brand sm:size-8">
-            <UserRound aria-hidden="true" className="size-3 sm:size-4" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-[6px] font-semibold text-slate-700 sm:text-[8px]">Cliente</span>
-            <span className="block truncate text-[5px] text-slate-400 sm:text-[7px]">Servicio seleccionado</span>
-          </span>
-        </motion.div>
-        <div className="mt-2 flex items-center gap-1 text-[6px] text-slate-400 sm:mt-3 sm:text-[8px]">
-          <Clock3 aria-hidden="true" className="size-2.5 sm:size-3" />
-          Horario disponible
-        </div>
-        <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-2 text-[6px] text-slate-500 sm:pt-3 sm:text-[8px]">
-          <span>Confirmar cita</span>
-          <span className="flex size-5 items-center justify-center rounded-md bg-brand text-white sm:size-6">
-            <Check aria-hidden="true" className="size-3" />
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function ReceiptPrinter({ className = "" }: { className?: string }) {
   return (
@@ -161,107 +96,20 @@ function BarcodeScanner({ className = "" }: { className?: string }) {
   );
 }
 
-function BarberiaTabletScreen() {
-  return (
-    <div className="flex h-full w-full flex-col bg-slate-50 p-1.5 text-slate-700">
-      <div className="flex items-center justify-between">
-        <span className="text-[5px] font-semibold">Agenda</span>
-        <span className="rounded-sm bg-brand px-1 py-0.5 text-[4px] font-semibold text-white">Hoy</span>
-      </div>
-      <div className="mt-1.5 grid flex-1 grid-cols-3 gap-1">
-        {[0, 1, 2].map((column) => (
-          <div key={column} className="space-y-1">
-            <span className="block h-1 rounded-full bg-slate-200" />
-            <span className={`block h-4 rounded-sm ${column === 1 ? "bg-brand" : column === 0 ? "bg-brand-soft/70" : "bg-white ring-1 ring-slate-200"}`} />
-            <span className={`block h-3 rounded-sm ${column === 2 ? "bg-brand-soft/70" : "bg-white ring-1 ring-slate-200"}`} />
-            <span className="block h-4 rounded-sm bg-white ring-1 ring-slate-200" />
-            <span className={`block h-3 rounded-sm ${column === 1 ? "bg-brand/25" : "bg-white ring-1 ring-slate-200"}`} />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function BarberiaPhoneScreen() {
-  return (
-    <div className="flex h-full w-full flex-col bg-slate-50 p-1.5 text-slate-700">
-      <span className="text-[5px] font-semibold">Hoy</span>
-      <span className="text-[4px] text-slate-400">3 citas</span>
-      <div className="mt-1 space-y-1">
-        {[0, 1, 2].map((row) => (
-          <div key={row} className="flex items-center gap-1 rounded-sm bg-white p-1 ring-1 ring-slate-200">
-            <span className={`size-2 shrink-0 rounded-full ${row === 0 ? "bg-brand" : "bg-brand-soft/80"}`} />
-            <span className="flex-1 space-y-0.5">
-              <span className="block h-0.5 w-full rounded-full bg-slate-300" />
-              <span className="block h-0.5 w-2/3 rounded-full bg-slate-200" />
-            </span>
-            <span className="h-0.5 w-1.5 rounded-full bg-slate-300" />
-          </div>
-        ))}
-      </div>
-      <div className="mt-auto flex items-center justify-center gap-0.5 rounded-sm bg-brand py-1 text-[4px] font-semibold text-white">
-        Nueva cita
-      </div>
-    </div>
-  );
-}
-
-function LaptopDemo({
-  product,
-  reduceMotion,
-}: {
-  product: "vendia" | "barberia";
-  reduceMotion: boolean;
-}) {
+function VendiaLaptopDemo() {
   return (
     <div aria-hidden="true" className="relative mx-auto w-full max-w-[17rem] sm:max-w-[40rem]">
-      {product === "vendia" ? (
-        <>
-          <BarcodeScanner className="absolute -right-8 bottom-8 z-0 hidden w-24 -scale-x-100 sm:block" />
-          <ReceiptPrinter className="absolute -left-7 bottom-0 z-20 hidden w-32 sm:block" />
-        </>
-      ) : (
-        <>
-          <div className="absolute -left-6 bottom-8 z-0 hidden w-32 -rotate-6 sm:block lg:-left-6 lg:w-36">
-            <div className="overflow-hidden rounded-[12px] border-[4px] border-slate-800 bg-slate-800 shadow-[0_18px_34px_-20px_oklch(0.17_0.04_258/0.55)]">
-              <div className="aspect-[3/4] overflow-hidden rounded-[7px] bg-slate-50">
-                <BarberiaTabletScreen />
-              </div>
-            </div>
-          </div>
-          <div className="absolute -right-6 bottom-0 z-[5] hidden w-20 rotate-3 sm:block lg:-right-8 lg:w-24">
-            <div className="overflow-hidden rounded-[14px] border-[4px] border-slate-800 bg-slate-800 shadow-[0_16px_30px_-18px_oklch(0.17_0.04_258/0.6)]">
-              <div className="aspect-[9/19] overflow-hidden rounded-[10px] bg-slate-50">
-                <BarberiaPhoneScreen />
-              </div>
-            </div>
-          </div>
-        </>
-      )}
-      <div className={`relative z-10 mx-auto w-full ${product === "vendia" ? "max-w-[34rem]" : "max-w-[27rem]"}`}>
-      <div className="rounded-t-[1rem] border-[5px] border-b-0 border-slate-800 bg-slate-800 p-1.5 shadow-[0_24px_52px_-26px_oklch(0.17_0.04_258/0.5)] sm:rounded-t-[1.35rem] sm:border-[7px] sm:p-2">
-        {product === "barberia" && (
-          <div className="mb-1.5 flex items-center gap-1 sm:mb-2">
-            <span className="size-1.5 rounded-full bg-rose-300 sm:size-2" />
-            <span className="size-1.5 rounded-full bg-amber-300 sm:size-2" />
-            <span className="size-2 rounded-full bg-emerald-300 sm:size-2" />
-            <span className="ml-2 flex h-3 flex-1 items-center rounded bg-slate-700/80 px-2 text-[5px] text-slate-400 sm:h-4 sm:text-[7px]">
-              Filum
-            </span>
-          </div>
-        )}
-        <div className="aspect-[16/9] overflow-hidden rounded-sm bg-white sm:rounded-md">
-          {product === "vendia" ? (
+      <BarcodeScanner className="absolute -right-8 bottom-8 z-0 hidden w-24 -scale-x-100 sm:block" />
+      <ReceiptPrinter className="absolute -left-7 bottom-0 z-20 hidden w-32 sm:block" />
+      <div className="relative z-10 mx-auto w-full max-w-[34rem]">
+        <div className="rounded-t-[1rem] border-[5px] border-b-0 border-slate-800 bg-slate-800 p-1.5 shadow-[0_24px_52px_-26px_oklch(0.17_0.04_258/0.5)] sm:rounded-t-[1.35rem] sm:border-[7px] sm:p-2">
+          <div className="aspect-[16/9] overflow-hidden rounded-sm bg-white sm:rounded-md">
             <VendiaTerminal />
-          ) : (
-            <BarberiaScreen reduceMotion={reduceMotion} />
-          )}
+          </div>
         </div>
-      </div>
-      <div className="relative mx-auto h-2.5 w-[108%] -translate-x-[3.7%] rounded-b-[45%] bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 shadow-[0_14px_24px_-16px_oklch(0.17_0.04_258/0.6)] sm:h-3">
-        <span className="absolute left-1/2 top-0 h-1 w-[22%] -translate-x-1/2 rounded-b-md bg-slate-500/60" />
-      </div>
+        <div className="relative mx-auto h-2.5 w-[108%] -translate-x-[3.7%] rounded-b-[45%] bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 shadow-[0_14px_24px_-16px_oklch(0.17_0.04_258/0.6)] sm:h-3">
+          <span className="absolute left-1/2 top-0 h-1 w-[22%] -translate-x-1/2 rounded-b-md bg-slate-500/60" />
+        </div>
       </div>
     </div>
   );
@@ -291,9 +139,8 @@ export function ProductShowcase() {
           </h2>
         </div>
 
-        <div className="grid gap-4 sm:gap-8">
+        <div className="grid gap-4 sm:gap-8 lg:grid-cols-2">
           {products.map(({ id, name, category, status, caption, claim, benefits, prompt, cta, secondary }, index) => {
-            const mediaFirst = index % 2 === 1;
             const isVendia = id === "vendia";
 
             return (
@@ -304,7 +151,7 @@ export function ProductShowcase() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.55, delay: shouldReduceMotion ? 0 : index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className={`relative grid gap-4 px-4 pt-10 pb-5 sm:gap-8 sm:px-8 sm:pt-16 sm:pb-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-10 lg:pb-12 ${isVendia ? "isolate overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0b1d38] bg-[radial-gradient(ellipse_at_90%_12%,#1b4370,transparent_65%)] dark:bg-[#0b1730] dark:bg-[radial-gradient(ellipse_at_90%_12%,#183858,transparent_65%)] text-white lg:min-h-[30rem]" : "lg:min-h-[27rem]"}`}
+                className={`relative grid min-w-0 gap-4 rounded-2xl px-4 pt-10 pb-5 sm:gap-8 sm:rounded-3xl sm:px-8 sm:pt-16 sm:pb-10 ${isVendia ? "isolate overflow-hidden bg-[#0b1d38] bg-[radial-gradient(ellipse_at_90%_12%,#1b4370,transparent_65%)] text-white lg:col-span-2 lg:min-h-[30rem] lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-10 lg:pb-12 dark:bg-[#0b1730] dark:bg-[radial-gradient(ellipse_at_90%_12%,#183858,transparent_65%)]" : "grid-rows-[auto_1fr_auto] border border-border bg-background/40"}`}
               >
                 {isVendia && (
                   <div className="pointer-events-none absolute inset-0 -z-10 opacity-80 [mask-image:linear-gradient(110deg,#0003_5%,#000_72%)]">
@@ -341,7 +188,7 @@ export function ProductShowcase() {
                   )}
                   {status}
                 </span>
-                <div className={`contents lg:block lg:min-w-0 lg:col-span-5 ${mediaFirst ? "lg:order-last" : ""}`}>
+                <div className={`contents ${isVendia ? "lg:col-span-5 lg:block lg:min-w-0" : ""}`}>
                   <div className="min-w-0">
                     <p className={`flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] ${isVendia ? "text-blue-100" : "text-muted-foreground"}`}>
                       <span aria-hidden="true" className="tabular-nums">{String(index + 1).padStart(2, "0")}</span>
@@ -366,7 +213,7 @@ export function ProductShowcase() {
                       ))}
                     </ul>
                   </div>
-                  <div className={`responsive-actions order-last grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-2 sm:flex sm:flex-wrap sm:items-center lg:mt-7 lg:gap-x-6 ${isVendia ? "sm:max-lg:gap-3" : ""}`}>
+                  <div className={`responsive-actions order-last grid gap-2 sm:flex sm:flex-wrap sm:items-center ${secondary ? "grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" : ""} ${isVendia ? "sm:max-lg:gap-3 lg:mt-7 lg:gap-x-6" : ""}`}>
                     <a
                       href={whatsappHref(prompt)}
                       target="_blank"
@@ -376,17 +223,17 @@ export function ProductShowcase() {
                       <span className="min-w-0">{cta}</span>
                       <span aria-hidden="true" className="glass-cta-icon grid size-8 shrink-0 place-items-center rounded-lg"><ArrowRight className="size-4" /></span>
                     </a>
-                    <Link
+                    {secondary && <Link
                       href={`/${id}`}
                       className={`glass-cta inline-flex min-h-12 items-center justify-between gap-3 rounded-xl pl-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:transition-colors pr-2`}
                     >
                       <span className="min-w-0">{secondary}</span>
                       <span aria-hidden="true" className="glass-cta-icon grid size-8 shrink-0 place-items-center rounded-lg"><ArrowRight className="size-4" /></span>
-                    </Link>
+                    </Link>}
                   </div>
                 </div>
 
-                <div className={`min-w-0 lg:col-span-7 ${mediaFirst ? "lg:order-first" : ""}`}>
+                <div className={`min-w-0 ${isVendia ? "lg:col-span-7" : "self-center"}`}>
                   <figure className="min-w-0">
                     {caption && (
                       <figcaption className={`mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] ${isVendia ? "text-blue-100" : "text-muted-foreground"}`}>
@@ -394,7 +241,9 @@ export function ProductShowcase() {
                         {caption}
                       </figcaption>
                     )}
-                    <LaptopDemo product={id} reduceMotion={shouldReduceMotion} />
+                    {id === "vendia" && <VendiaLaptopDemo />}
+                    {id === "barberia" && <FilumAppointmentsMotion />}
+                    {id === "restaurantes" && <div className="mx-auto w-[94%] max-w-[26rem]"><RestaurantTabletPreview /></div>}
                     {id === "vendia" && (
                       <p className="mt-2 hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-blue-100 sm:flex">
                         <span aria-hidden="true" className="size-1.5 rounded-[1px] border border-sky-200/45" />

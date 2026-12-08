@@ -87,7 +87,8 @@ export function SiteNavbar() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
-  const activeId = pathname === "/recargas" ? "recargas" : pathname === "/" ? activeSection : pathname === "/vendia" || pathname === "/barberia" ? "productos" : null;
+  const onProductPage = ["/vendia", "/barberia", "/restaurantes"].includes(pathname);
+  const activeId = pathname === "/recargas" ? "recargas" : pathname === "/" ? activeSection : onProductPage ? "productos" : null;
   const darkTop = homeNav && heroBottom > 72;
   const barSurface = darkTop
     ? scrolled

@@ -1,16 +1,14 @@
 import { ArrowDown, Scissors } from "lucide-react";
-import { Bitter } from "next/font/google";
 import { FilumAppointmentsMotion } from "@/components/filum-appointments-motion";
 import { FilumHeroTablet } from "@/components/filum-hero-tablet";
 import { FilumClientsMotion, FilumLoyaltyMotion } from "@/components/filum-clients-motion";
 import { FilumPayoutsMotion, FilumReportsMotion } from "@/components/filum-operations-motion";
 import { FilumScreen } from "@/components/filum-screen";
-import { ScrollReveal } from "@/components/product-page-shared";
+import { ProductDevelopmentClosing } from "@/components/product-development-closing";
 import { SectionTitleWords } from "@/components/section-title-words";
+import { filumBitter } from "@/lib/filum-font";
 import turnosClaro from "@/public/filum/turnos-claro.png";
 import turnosOscuro from "@/public/filum/turnos.png";
-
-const bitter = Bitter({ subsets: ["latin"], variable: "--font-filum-bitter" });
 
 const screenCard = "min-w-0 overflow-hidden rounded-3xl border border-sky-200/15 bg-[#0b1730] bg-[radial-gradient(ellipse_at_top_right,#1c4678_0%,#142d4c_44%,transparent_90%)] p-5 text-white shadow-[0_16px_36px_-24px_#133965a6] sm:p-8";
 const compactCard = `${screenCard} flex flex-col sm:p-5!`;
@@ -21,7 +19,7 @@ export function ProductBarber() {
       <section
         id="barber-pos"
         aria-labelledby="barber-title"
-        className={`${bitter.variable} relative isolate overflow-hidden px-5 pb-12 pt-14 sm:px-8 sm:pt-20 lg:px-10`}
+        className={`${filumBitter.variable} relative isolate overflow-hidden px-5 pb-12 pt-14 sm:px-8 sm:pt-20 lg:px-10`}
       >
         <div
           aria-hidden="true"
@@ -57,7 +55,7 @@ export function ProductBarber() {
         </div>
       </section>
 
-      <section id="barber-funciones" aria-labelledby="barber-features-title" className={`${bitter.variable} mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16 lg:px-10`}>
+      <section id="barber-funciones" aria-labelledby="barber-features-title" className={`${filumBitter.variable} mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16 lg:px-10`}>
         <h2 id="barber-features-title" className="mb-8 text-balance text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.05] tracking-[-0.045em]">
           <SectionTitleWords text="Pantallas de Filum" />
         </h2>
@@ -105,27 +103,12 @@ export function ProductBarber() {
         </div>
       </section>
 
-      <section aria-labelledby="barber-soon-title" className="relative isolate px-5 pb-20 pt-12 text-center sm:px-8 sm:pb-28 sm:pt-16">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-full max-w-5xl -translate-x-1/2 bg-[radial-gradient(ellipse_closest-side_at_50%_46%,#cce2fd_0%,#d4e8ff80_45%,transparent_100%)] dark:bg-[radial-gradient(ellipse_closest-side_at_50%_46%,#16375c_0%,#16375c70_46%,transparent_100%)]"
-        />
-        <ScrollReveal yOffset={18} className="mx-auto max-w-5xl">
-          <div aria-hidden="true" className="relative mx-auto mb-7 h-14 w-28">
-            <span className="absolute bottom-0 left-3 h-9 w-1.5 -rotate-12 rounded-full bg-[#6b97c7] dark:bg-[#4776a5]" />
-            <span className="absolute bottom-0 right-3 h-9 w-1.5 rotate-12 rounded-full bg-[#6b97c7] dark:bg-[#4776a5]" />
-            <span className="barber-construction-stripes absolute inset-x-0 top-2 grid h-8 place-items-center rounded-md shadow-[0_6px_14px_-8px_#174581]">
-              <Scissors className="size-6 rounded-full bg-[#f2f8ff] p-1 text-[#1757a5]" />
-            </span>
-          </div>
-          <h2 id="barber-soon-title" className="inline-block bg-linear-to-br from-[#0754ce] to-[#086c9f] bg-clip-text px-[0.06em] pb-[0.08em] text-[clamp(2.25rem,7.8vw,5.25rem)] font-bold leading-[1.07] tracking-[-0.055em] text-transparent dark:from-[#91c9ff] dark:to-[#5bdaf6]">
-            Filum sigue avanzando
-          </h2>
-          <p className="mx-auto mt-3 max-w-md text-pretty text-[15px] leading-7 text-muted-foreground">
-            Ya puedes conocer las primeras pantallas. Compartiremos las novedades de Filum aquí conforme estén listas.
-          </p>
-        </ScrollReveal>
-      </section>
+      <ProductDevelopmentClosing
+        id="barber-soon-title"
+        title="Filum sigue avanzando"
+        description="Ya puedes conocer las primeras pantallas. Compartiremos las novedades de Filum aquí conforme estén listas."
+        icon={<Scissors className="size-4" />}
+      />
     </>
   );
 }

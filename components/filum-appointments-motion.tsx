@@ -1,4 +1,5 @@
 import { ScrollReveal } from "@/components/product-page-shared";
+import { filumBitter } from "@/lib/filum-font";
 
 const appointments = [
   { time: "11:15", client: "Mateo R.", barber: "Diego", status: "Finalizada" },
@@ -92,7 +93,7 @@ export function FilumAppointmentsMotion() {
     <div
       role="img"
       aria-label="Mockup de Filum con la lista de citas en PC, el calendario en tablet y la agenda semanal en celular"
-      className="filum-mockup relative mx-auto aspect-[2/1] w-full max-w-[34rem]"
+      className={`${filumBitter.variable} filum-mockup relative mx-auto aspect-[2/1] w-full max-w-[34rem]`}
     >
       <ScrollReveal
         aria-hidden="true"
